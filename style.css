@@ -39,8 +39,36 @@ button {
 }
 
 a:focus-visible, button:focus-visible, summary:focus-visible {
-  outline: 3px solid #ff77ce;
+  outline: 3px solid var(--pink);
   outline-offset: 5px;
+}
+
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 100001;
+  padding: 8px 12px;
+  color: var(--light);
+  background: var(--bg);
+  border: 2px solid var(--pink);
+  transform: translateY(-150%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* ── HEADER ── */
@@ -682,6 +710,12 @@ h3 {
   transform: none !important;
 }
 
+.wireframe-agent-grid .agent-tile:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 3px;
+  z-index: 3;
+}
+
 .wireframe-thumb-wrap {
   width: 100%;
   height: calc(100% - 20px);
@@ -1222,9 +1256,15 @@ h1, h2, h3, .ticker {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .transition-panel {
-    transition: opacity 0.15s ease !important;
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .transition-panel,
+  .ticker,
+  .wireframe-agent-grid .agent-tile,
+  .wireframe-agent-grid .tile-thumb {
+    transition: none !important;
     animation: none !important;
-    transform: none !important;
   }
 }
