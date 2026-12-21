@@ -1,12 +1,12 @@
 [
   {
-    "id": "konvergence",
+    "id": "konvergence-2026",
     "number": "01 / SHARED ORIENTATION",
-    "title": "KONVERGENCE",
+    "title": "KONVERGENCE 2026",
     "subtitle": "Where Futures Intersect",
-    "date": "DATE TBA",
-    "venue": "VENUE TBA",
-    "status": "tba",
+    "date": "August 6, 2026",
+    "venue": "Pavillion A, JHS Building",
+    "status": "past",
     "summary": "KONVERGENCE: Where Futures Intersect brings together students of Computer Engineering, Industrial Engineering, Computer Science, and Library and Information Science for a shared orientation experience.",
     "tags": ["COMPUTER ENGINEERING", "INDUSTRIAL ENGINEERING", "COMPUTER SCIENCE", "LIBRARY AND INFORMATION SCIENCE"],
     "links": [
@@ -21,13 +21,28 @@
     "number": "02 / OATH-TAKING CEREMONY",
     "title": "Thomasian Orgnitiation II",
     "subtitle": "Oath-Taking Ceremony",
-    "date": "DATE TBA",
-    "venue": "VENUE TBA",
-    "status": "tba",
+    "date": "August 17, 2026",
+    "venue": "UST-L Dome",
+    "status": "past",
     "summary": "The oath-taking ceremony that officializes student organizations of the University of Santo Tomas–Legazpi for the current academic year.",
     "tags": ["UNIVERSITY OF SANTO TOMAS–LEGAZPI"],
     "links": [
       { "label": "Thomasian Orgnitiation II ceremony", "url": "https://www.facebook.com/share/p/1FdyYxuZRx/" }
+    ],
+    "images": []
+  },
+  {
+    "id": "kumbots-roll-out",
+    "number": "03 / ROBOTICS EXHIBIT",
+    "title": "KUMBOTS: Roll out",
+    "subtitle": "Student Robotics Exhibit",
+    "date": "November 25, 2026",
+    "venue": "UST-Legazpi CEAFA Student Lounge",
+    "status": "past",
+    "summary": "An open exhibit showcasing robotics creations developed by fourth-year Computer Engineering students.",
+    "tags": ["COMPUTER ENGINEERING", "ROBOTICS"],
+    "links": [
+      { "label": "KUMBOTS: Roll out event documentation", "url": "https://www.facebook.com/share/p/1N9Upp8xBK/" }
     ],
     "images": []
   }
