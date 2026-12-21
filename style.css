@@ -819,7 +819,7 @@ h3 {
 .wireframe-grid-title {
   position: relative;
   font: 11px/1 'Courier New', monospace;
-  color: var(--pink);
+  color: #ff0099;
   letter-spacing: 1.5px;
   text-transform: uppercase;
   margin: 0 0 12px;

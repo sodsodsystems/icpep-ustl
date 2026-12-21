@@ -71,8 +71,8 @@
         link.href = item.url;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
-        link.setAttribute('aria-label', item.label + ' on Facebook (opens in new tab)');
         link.textContent = 'View on Facebook ↗';
+        link.setAttribute('aria-label', link.textContent + ': ' + item.label + ' (opens in new tab)');
         links.append(link);
       });
       info.append(links);

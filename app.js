@@ -6,6 +6,9 @@
   const grid = document.querySelector('#agent-grid');
   const announcement = document.querySelector('#agent-announcement');
   const buttons = [];
+  const descriptions = document.createElement('div');
+  descriptions.className = 'visually-hidden';
+  grid.after(descriptions);
   const posePrefetches = new Set();
 
   function prefetchPose(agent) {
@@ -67,9 +70,11 @@
     button.type = 'button';
     button.className = 'agent-tile fg-tile';
     button.dataset.id = agent.id;
-    button.setAttribute('aria-label', (agent.officialName || agent.name) + ', ' + agent.role);
     button.setAttribute('aria-pressed', 'false');
     button.tabIndex = -1;
+    const tileIndex = buttons.length;
+    const detailsId = 'agent-details-' + tileIndex;
+    button.setAttribute('aria-describedby', detailsId);
     const tileLabel = agent.shortName || (agent.officialName ? agent.officialName.split(' ')[0] : agent.name);
     const thumbSrc = agent.thumbnail || agent.portrait;
     const thumbWrap = document.createElement('div');
@@ -77,7 +82,6 @@
     const initials = document.createElement('b');
     initials.className = 'wireframe-thumb-fallback';
     initials.textContent = agent.name.slice(0, 2);
-    initials.setAttribute('aria-hidden', 'true');
     thumbWrap.append(initials);
     if (thumbSrc) {
       const thumb = document.createElement('img');
@@ -99,11 +103,16 @@
     button.append(thumbWrap);
     const label = document.createElement('span');
     label.className = 'wireframe-tile-name';
-    label.textContent = tileLabel;
+    label.textContent = tileLabel.toUpperCase();
     button.append(label);
     const bracket = document.createElement('div');
     bracket.className = 'wireframe-tile-bracket';
     button.append(bracket);
+    const details = document.createElement('span');
+    details.id = detailsId;
+    details.className = 'visually-hidden';
+    details.textContent = (agent.officialName || agent.name) + ', ' + agent.role;
+    descriptions.append(details);
     button.addEventListener('click', () => selectAgent(agent));
     button.addEventListener('pointerenter', () => prefetchPose(agent));
     button.addEventListener('focus', () => prefetchPose(agent));
