@@ -6,6 +6,16 @@
   const grid = document.querySelector('#agent-grid');
   const announcement = document.querySelector('#agent-announcement');
   const buttons = [];
+  const posePrefetches = new Set();
+
+  function prefetchPose(agent) {
+    const src = agent.poseOptimized || agent.pose;
+    if (!src || posePrefetches.has(src)) return;
+    posePrefetches.add(src);
+    const image = new Image();
+    image.decoding = 'async';
+    image.src = src;
+  }
 
   function selectAgent(agent, focusButton = false) {
     document.querySelector('#agent-number').textContent = agent.id;
@@ -16,8 +26,20 @@
     document.querySelector('#agent-description').textContent = agent.description;
     const stageImg = document.querySelector('#agent-stage-img');
     if (stageImg) {
-      stageImg.src = agent.pose || agent.portrait || '';
+      const poseSrc = agent.poseOptimized || agent.pose || '';
       stageImg.alt = 'Pose of ' + (agent.officialName || agent.name) + ', ' + agent.role;
+      stageImg.width = agent.poseWidth || 960;
+      stageImg.height = agent.poseHeight || 1280;
+      stageImg.decoding = 'async';
+      stageImg.loading = 'eager';
+      if (stageImg.dataset.src !== poseSrc) {
+        stageImg.classList.remove('is-loaded');
+        stageImg.onload = () => stageImg.classList.add('is-loaded');
+        stageImg.onerror = () => stageImg.classList.remove('is-loaded');
+        stageImg.dataset.src = poseSrc;
+        stageImg.src = poseSrc;
+        if (stageImg.complete && stageImg.naturalWidth > 0) stageImg.classList.add('is-loaded');
+      }
     }
     buttons.forEach(button => {
       const selected = button.dataset.id === agent.id;
@@ -36,13 +58,42 @@
     button.setAttribute('aria-label', (agent.officialName || agent.name) + ', ' + agent.role);
     button.setAttribute('aria-pressed', 'false');
     button.tabIndex = -1;
-    const thumbSrc = agent.portrait || agent.pose;
-    const thumbHtml = thumbSrc
-      ? '<div class="wireframe-thumb-wrap"><img class="tile-thumb" src="' + thumbSrc + '" alt="" loading="lazy"></div>'
-      : '<b>' + agent.name.slice(0, 2) + '</b>';
     const tileLabel = agent.shortName || (agent.officialName ? agent.officialName.split(' ')[0] : agent.name);
-    button.innerHTML = thumbHtml + '<span class="wireframe-tile-name">' + tileLabel + '</span><div class="wireframe-tile-bracket"></div>';
+    const thumbSrc = agent.thumbnail || agent.portrait;
+    if (thumbSrc) {
+      const thumbWrap = document.createElement('div');
+      thumbWrap.className = 'wireframe-thumb-wrap';
+      const thumb = document.createElement('img');
+      thumb.className = 'tile-thumb';
+      thumb.alt = '';
+      thumb.width = 240;
+      thumb.height = 320;
+      thumb.loading = 'lazy';
+      thumb.decoding = 'async';
+      thumb.addEventListener('load', () => thumb.classList.add('is-loaded'), { once: true });
+      if (agent.thumbnail2x) {
+        thumb.srcset = thumbSrc + ' 240w, ' + agent.thumbnail2x + ' 480w';
+        thumb.sizes = '(max-width: 639px) 28vw, (max-width: 1023px) 20vw, 120px';
+      }
+      thumb.src = thumbSrc;
+      if (thumb.complete && thumb.naturalWidth > 0) thumb.classList.add('is-loaded');
+      thumbWrap.append(thumb);
+      button.append(thumbWrap);
+    } else {
+      const initials = document.createElement('b');
+      initials.textContent = agent.name.slice(0, 2);
+      button.append(initials);
+    }
+    const label = document.createElement('span');
+    label.className = 'wireframe-tile-name';
+    label.textContent = tileLabel;
+    button.append(label);
+    const bracket = document.createElement('div');
+    bracket.className = 'wireframe-tile-bracket';
+    button.append(bracket);
     button.addEventListener('click', () => selectAgent(agent));
+    button.addEventListener('pointerenter', () => prefetchPose(agent));
+    button.addEventListener('focus', () => prefetchPose(agent));
     button.addEventListener('keydown', event => {
       const current = buttons.indexOf(button);
       let next = current;

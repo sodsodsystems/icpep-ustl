@@ -323,6 +323,7 @@ em {
 .community img {
   width: 100%;
   height: auto;
+  aspect-ratio: 3 / 2;
   display: block;
 }
 
@@ -481,6 +482,7 @@ summary span {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 1200 / 630;
 }
 
 .ceremony {
@@ -579,7 +581,7 @@ h3 {
 .wireframe-pose-card {
   width: 100%;
   height: 100%;
-  background: radial-gradient(circle at 50% 30%, #451139 0%, #110915 75%);
+  background: var(--panel);
   border: 2px solid #5a2850;
   border-radius: 12px;
   overflow: hidden;
@@ -594,6 +596,13 @@ h3 {
   object-fit: cover;
   object-position: center top;
   display: block;
+  aspect-ratio: 3 / 4;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.wireframe-pose-img.is-loaded {
+  opacity: 1;
 }
 
 /* Right Column: Grid with 200px Details + Rest for Selector */
@@ -779,7 +788,7 @@ h3 {
   height: calc(100% - 20px);
   overflow: hidden;
   border-radius: 3px;
-  background: #0d0716;
+  background: var(--panel);
 }
 
 .wireframe-agent-grid .tile-thumb {
@@ -788,7 +797,12 @@ h3 {
   object-fit: cover;
   object-position: center 15%;
   filter: brightness(0.85);
-  transition: filter 0.15s ease;
+  opacity: 0;
+  transition: filter 0.15s ease, opacity 0.15s ease;
+}
+
+.wireframe-agent-grid .tile-thumb.is-loaded {
+  opacity: 1;
 }
 
 .wireframe-tile-name {
@@ -1321,7 +1335,8 @@ h1, h2, h3, .ticker {
   .transition-panel,
   .ticker,
   .wireframe-agent-grid .agent-tile,
-  .wireframe-agent-grid .tile-thumb {
+  .wireframe-agent-grid .tile-thumb,
+  .wireframe-pose-img {
     transition: none !important;
     animation: none !important;
   }
