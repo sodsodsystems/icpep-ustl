@@ -66,6 +66,8 @@
   }
 
   agents.forEach(agent => {
+    const card = document.createElement('div');
+    card.className = 'wireframe-agent-card';
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'agent-tile fg-tile';
@@ -107,7 +109,6 @@
     button.append(label);
     const bracket = document.createElement('div');
     bracket.className = 'wireframe-tile-bracket';
-    button.append(bracket);
     const details = document.createElement('span');
     details.id = detailsId;
     details.className = 'visually-hidden';
@@ -128,7 +129,8 @@
       selectAgent(agents[next], true);
     });
     buttons.push(button);
-    grid.append(button);
+    card.append(button, bracket);
+    grid.append(card);
   });
   selectAgent(agents.find(agent => agent.name === 'APEX') || agents[0]);
 
