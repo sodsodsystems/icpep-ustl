@@ -451,6 +451,38 @@ summary span {
   margin-top: 30px;
 }
 
+.event-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.event-date {
+  color: #d6bbcf;
+  font: 11px/1.5 'Courier New', monospace;
+}
+
+.event-status {
+  flex: 0 0 auto;
+  padding: 3px 8px;
+  color: #fff;
+  background: var(--pink);
+  font: 10px/1.5 'Courier New', monospace;
+  letter-spacing: .7px;
+}
+
+.event-meta + .event-programs {
+  margin-top: 14px;
+}
+
+.event-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .ceremony {
   background: linear-gradient(135deg, #19111d, #49303c);
   border-color: #bda678;
@@ -491,8 +523,26 @@ h3 {
   padding: 6px 0;
 }
 
+.event-links .event-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 11px;
+  border: 1px solid #c4b9c2;
+  color: #851052;
+  text-decoration: none;
+}
+
 .event-links a:hover {
   color: #b0006c;
+}
+
+.event-links .event-link:hover {
+  border-color: var(--pink);
+  color: #b0006c;
+}
+
+.event-load-message {
+  grid-column: 1 / -1;
 }
 
 /* ── WIREFRAME OFFICER SELECTION SECTION ── */
