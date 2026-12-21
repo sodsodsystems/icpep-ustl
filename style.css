@@ -427,6 +427,31 @@ summary span {
   color: #a50065;
 }
 
+.event-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.event-filter {
+  border: 1px solid #c4b9c2;
+  padding: 8px 12px;
+  background: transparent;
+  color: #211923;
+  font: 600 12px/1.2 'Courier New', monospace;
+}
+
+.event-filter:hover,
+.event-filter[aria-pressed="true"] {
+  border-color: var(--pink);
+}
+
+.event-filter[aria-pressed="true"] {
+  background: var(--pink);
+  color: #fff;
+}
+
 .news-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;

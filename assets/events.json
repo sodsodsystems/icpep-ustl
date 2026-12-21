@@ -45,5 +45,31 @@
       { "label": "KUMBOTS: Roll out event documentation", "url": "https://www.facebook.com/share/p/1N9Upp8xBK/" }
     ],
     "images": []
+  },
+  {
+    "id": "kum-monect-ignite-together",
+    "number": "04 / TEAM BUILDING",
+    "title": "KUM-MONECT: IGNITE TOGETHER",
+    "subtitle": "Community Team-Building",
+    "date": "TBA",
+    "venue": "TBA",
+    "status": "upcoming",
+    "summary": "KUM-MONECT is a team-building where the KumEng Kummunity meets face to face, and its name, a play on the Filipino \"konek\" (connect), reflects its goal of turning a network of names and group chats into a network of real relationships among UST-Legazpi's Computer Engineering students.",
+    "tags": ["COMPUTER ENGINEERING", "COMMUNITY BUILDING"],
+    "links": [],
+    "images": []
+  },
+  {
+    "id": "kum-mand-plus-d-mission-accomplished",
+    "number": "05 / AWARDS & TURNOVER",
+    "title": "KUM-MAND+D: Mission Accomplished",
+    "subtitle": "Recognition, Elections & Turnover",
+    "date": "TBA",
+    "venue": "TBA",
+    "status": "upcoming",
+    "summary": "The event brings together the awarding of outstanding Computer Engineering students across academic, organizational, and community dimensions, the election of the incoming ICpEP.SE UST-L officers for A.Y. 2027–2028, and the formal turnover from the outgoing to the incoming administration, showing that KumEng does not end but iterates.",
+    "tags": ["ACADEMIC RECOGNITION", "ICpEP.SE UST-L", "AY 2027–2028"],
+    "links": [],
+    "images": []
   }
 ]

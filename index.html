@@ -18,68 +18,107 @@
   const response = await fetch('assets/events.json', { headers: { Accept: 'application/json' } });
   if (!response.ok) throw new Error('Could not load events');
   const events = await response.json();
-  grid.replaceChildren();
-  events.forEach(event => {
-    const article = document.createElement('article');
-    article.className = 'event-card';
-    const panel = document.createElement('div');
-    panel.className = 'event-title-panel' + (event.id === 'thomasian-orgnitiation-ii' ? ' ceremony' : '');
-    const meta = document.createElement('span');
-    meta.className = 'meta';
-    meta.textContent = event.number;
-    const title = document.createElement('h3');
-    title.textContent = event.title;
-    const subtitle = document.createElement('p');
-    subtitle.textContent = event.subtitle;
-    const details = document.createElement('div');
-    details.className = 'event-meta';
-    const date = document.createElement('span');
-    date.className = 'event-date';
-    date.textContent = event.date + ' · ' + event.venue;
-    const badge = document.createElement('span');
-    badge.className = 'event-status event-status-' + event.status;
-    badge.textContent = event.status.toUpperCase();
-    details.append(date, badge);
-    const tags = document.createElement('div');
-    tags.className = 'event-programs';
-    tags.textContent = event.tags.join(' · ');
-    panel.append(meta, title, subtitle, details, tags);
-    article.append(panel);
-    event.images.forEach(image => {
-      const img = document.createElement('img');
-      img.className = 'event-image';
-      img.src = image.src;
-      img.alt = image.alt;
-      img.loading = 'lazy';
-      img.decoding = 'async';
-      img.width = Number(image.width) || 1200;
-      img.height = Number(image.height) || 630;
-      img.style.aspectRatio = img.width + ' / ' + img.height;
-      article.append(img);
-    });
-    const info = document.createElement('div');
-    info.className = 'article-info';
-    const summary = document.createElement('p');
-    summary.textContent = event.summary;
-    info.append(summary);
-    if (event.links.length) {
-      const links = document.createElement('div');
-      links.className = 'event-links';
-      event.links.forEach(item => {
-        const link = document.createElement('a');
-        link.className = 'event-link';
-        link.href = item.url;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.textContent = 'View on Facebook ↗';
-        link.setAttribute('aria-label', link.textContent + ': ' + item.label + ' (opens in new tab)');
-        links.append(link);
+  const filterGroup = document.createElement('div');
+  filterGroup.className = 'event-filters';
+  filterGroup.setAttribute('role', 'group');
+  filterGroup.setAttribute('aria-label', 'Filter events by accomplishment status');
+  const filterOptions = [
+    { status: 'all', label: 'All events' },
+    { status: 'upcoming', label: 'Not yet accomplished' },
+    { status: 'past', label: 'Accomplished' }
+  ];
+  filterOptions.forEach((option, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'event-filter';
+    button.dataset.eventFilter = option.status;
+    button.setAttribute('aria-pressed', String(index === 0));
+    button.textContent = option.label;
+    button.addEventListener('click', () => {
+      filterGroup.querySelectorAll('button').forEach(filter => {
+        filter.setAttribute('aria-pressed', String(filter === button));
       });
-      info.append(links);
-    }
-    article.append(info);
-    grid.append(article);
+      renderEvents(option.status);
+    });
+    filterGroup.append(button);
   });
+  grid.before(filterGroup);
+
+  function sortEventsByStatus(items) {
+    return items.slice().sort((first, second) => {
+      const firstRank = first.status === 'upcoming' ? 0 : first.status === 'past' ? 1 : 2;
+      const secondRank = second.status === 'upcoming' ? 0 : second.status === 'past' ? 1 : 2;
+      return firstRank - secondRank;
+    });
+  }
+
+  function renderEvents(status) {
+    const filteredEvents = status === 'all' ? events : events.filter(event => event.status === status);
+    grid.replaceChildren();
+    sortEventsByStatus(filteredEvents).forEach(event => {
+      const article = document.createElement('article');
+      article.className = 'event-card';
+      const panel = document.createElement('div');
+      panel.className = 'event-title-panel' + (event.id === 'thomasian-orgnitiation-ii' ? ' ceremony' : '');
+      const meta = document.createElement('span');
+      meta.className = 'meta';
+      meta.textContent = event.number;
+      const title = document.createElement('h3');
+      title.textContent = event.title;
+      const subtitle = document.createElement('p');
+      subtitle.textContent = event.subtitle;
+      const details = document.createElement('div');
+      details.className = 'event-meta';
+      const date = document.createElement('span');
+      date.className = 'event-date';
+      date.textContent = event.date + ' · ' + event.venue;
+      const badge = document.createElement('span');
+      badge.className = 'event-status event-status-' + event.status;
+      badge.textContent = event.status === 'past' ? 'ACCOMPLISHED' : 'NOT YET ACCOMPLISHED';
+      details.append(date, badge);
+      const tags = document.createElement('div');
+      tags.className = 'event-programs';
+      tags.textContent = event.tags.join(' · ');
+      panel.append(meta, title, subtitle, details, tags);
+      article.append(panel);
+      event.images.forEach(image => {
+        const img = document.createElement('img');
+        img.className = 'event-image';
+        img.src = image.src;
+        img.alt = image.alt;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.width = Number(image.width) || 1200;
+        img.height = Number(image.height) || 630;
+        img.style.aspectRatio = img.width + ' / ' + img.height;
+        article.append(img);
+      });
+      const info = document.createElement('div');
+      info.className = 'article-info';
+      const summary = document.createElement('p');
+      summary.textContent = event.summary;
+      info.append(summary);
+      if (event.links.length) {
+        const links = document.createElement('div');
+        links.className = 'event-links';
+        event.links.forEach(item => {
+          const link = document.createElement('a');
+          link.className = 'event-link';
+          link.href = item.url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.textContent = 'View on Facebook ↗';
+          link.setAttribute('aria-label', link.textContent + ': ' + item.label + ' (opens in new tab)');
+          links.append(link);
+        });
+        info.append(links);
+      }
+      article.append(info);
+      grid.append(article);
+    });
+  }
+
+  renderEvents('all');
 })().catch(error => {
   console.error(error);
   const grid = document.querySelector('#event-grid');
