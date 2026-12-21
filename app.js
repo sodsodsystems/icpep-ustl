@@ -19,11 +19,23 @@
 
   function selectAgent(agent, focusButton = false) {
     document.querySelector('#agent-number').textContent = agent.id;
-    document.querySelector('#agent-unit').textContent = agent.unit.toUpperCase();
-    document.querySelector('#agent-official-name').textContent = agent.officialName || agent.name;
-    document.querySelector('#agent-role').textContent = agent.role;
-    document.querySelector('#agent-name').textContent = agent.name;
+    document.querySelector('#agent-unit-label').textContent = agent.unit.toUpperCase();
+    const officialName = agent.officialName || agent.name;
+    const officialNameElement = document.querySelector('#agent-official-name');
+    officialNameElement.replaceChildren(...officialName.split(/([ñÑ])/).map(part => {
+      if (part !== 'ñ' && part !== 'Ñ') return document.createTextNode(part);
+      const character = document.createElement('span');
+      character.className = 'wireframe-name-fallback';
+      character.textContent = part;
+      return character;
+    }));
+    document.querySelector('#agent-role-label').textContent = agent.role;
+    document.querySelector('#agent-codename-label').textContent = agent.name;
     document.querySelector('#agent-description').textContent = agent.description;
+    const detailsPanel = document.querySelector('.wireframe-details');
+    detailsPanel.classList.remove('agent-selecting');
+    void detailsPanel.offsetWidth;
+    detailsPanel.classList.add('agent-selecting');
     const stageImg = document.querySelector('#agent-stage-img');
     if (stageImg) {
       const poseSrc = agent.poseOptimized || agent.pose || '';
@@ -60,9 +72,14 @@
     button.tabIndex = -1;
     const tileLabel = agent.shortName || (agent.officialName ? agent.officialName.split(' ')[0] : agent.name);
     const thumbSrc = agent.thumbnail || agent.portrait;
+    const thumbWrap = document.createElement('div');
+    thumbWrap.className = 'wireframe-thumb-wrap';
+    const initials = document.createElement('b');
+    initials.className = 'wireframe-thumb-fallback';
+    initials.textContent = agent.name.slice(0, 2);
+    initials.setAttribute('aria-hidden', 'true');
+    thumbWrap.append(initials);
     if (thumbSrc) {
-      const thumbWrap = document.createElement('div');
-      thumbWrap.className = 'wireframe-thumb-wrap';
       const thumb = document.createElement('img');
       thumb.className = 'tile-thumb';
       thumb.alt = '';
@@ -78,12 +95,8 @@
       thumb.src = thumbSrc;
       if (thumb.complete && thumb.naturalWidth > 0) thumb.classList.add('is-loaded');
       thumbWrap.append(thumb);
-      button.append(thumbWrap);
-    } else {
-      const initials = document.createElement('b');
-      initials.textContent = agent.name.slice(0, 2);
-      button.append(initials);
     }
+    button.append(thumbWrap);
     const label = document.createElement('span');
     label.className = 'wireframe-tile-name';
     label.textContent = tileLabel;
