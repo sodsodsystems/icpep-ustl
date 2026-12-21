@@ -12,7 +12,7 @@
     const stageImg = document.querySelector('#agent-stage-img');
     if (stageImg) {
       stageImg.src = agent.pose || agent.portrait;
-      stageImg.alt = agent.officialName + ' (' + agent.role + ')';
+      stageImg.alt = 'Pose of ' + (agent.officialName || agent.name) + ', ' + agent.role;
     }
     
     grid.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===agent.id)));

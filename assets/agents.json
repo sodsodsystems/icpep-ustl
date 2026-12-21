@@ -86,8 +86,8 @@
     "officialName": "Lance Daniel A. Filio",
     "name": "IGNITE",
     "unit": "Communications & Events",
-    "portrait": "officers/EventManager_Portrait.png",
-    "pose": "officers/EventManager_Pose.png",
+    "portrait": "officers/AsstEventManagerI_Portrait.png",
+    "pose": "officers/AsstEventManagerI_Pose.png",
     "description": "Coordinates event planning, schedules, logistics, and collaboration among the teams delivering chapter programs."
   },
   {
@@ -96,8 +96,8 @@
     "officialName": "Hanz Daniel A. Filio",
     "name": "IGNITE-1",
     "unit": "Communications & Events",
-    "portrait": "officers/AsstEventManagerI_Portrait.png",
-    "pose": "officers/AsstEventManagerI_Pose.png",
+    "portrait": "officers/EventManager_Portrait.png",
+    "pose": "officers/EventManager_Pose.png",
     "description": "Assists the Event Manager with event preparations, logistics, and assigned responsibilities during chapter programs."
   },
   {
